@@ -1,0 +1,6 @@
+[build]
+  command = "bash scripts/build-netlify.sh"
+  publish = "dist"
+
+[build.processing]
+  skip_processing = true

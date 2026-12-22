@@ -1,4 +1,5 @@
 .DS_Store
 Thumbs.db
+dist/
 raw-archive/
 *.raw.*
