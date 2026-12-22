@@ -18,22 +18,22 @@ map $uri $rekan_cache_control {
 server {
     listen 80;
     listen [::]:80;
-    server_name DOMAIN-PRODUKSI.COM www.DOMAIN-PRODUKSI.COM;
-    return 301 https://DOMAIN-PRODUKSI.COM$request_uri;
+    server_name rekanand.id www.rekanand.id;
+    return 301 https://rekanand.id$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name DOMAIN-PRODUKSI.COM;
+    server_name rekanand.id;
 
     root /var/www/rekan-website/current;
     index index.html;
     server_tokens off;
 
     # TLS certificates (isi jalur sertifikat produksi)
-    # ssl_certificate     /etc/letsencrypt/live/DOMAIN-PRODUKSI.COM/fullchain.pem;
-    # ssl_certificate_key /etc/letsencrypt/live/DOMAIN-PRODUKSI.COM/privkey.pem;
+    # ssl_certificate     /etc/letsencrypt/live/rekanand.id/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/rekanand.id/privkey.pem;
     # ssl_protocols TLSv1.2 TLSv1.3;
 
     # Compression

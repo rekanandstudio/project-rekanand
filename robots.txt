@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://DOMAIN-PRODUKSI.COM/sitemap.xml
+Sitemap: https://rekanand.id/sitemap.xml
