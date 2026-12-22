@@ -596,6 +596,7 @@
   var heroTypeTimer = 0;
   var lastOverHero = null;
   var navScrollRaf = 0;
+  var heroUserPaused = false;
 
   function t(key) {
     var dict = I18N[currentLang] || I18N.id;
@@ -828,6 +829,22 @@
   /* ========================================================================
      8. RENDERERS (100% ESCAPED, LAZY-LOADED, ZERO INLINE STYLE, A11Y READY)
      ======================================================================== */
+  function resumeHeroVideoIfNeeded() {
+    if (heroUserPaused || prefersReducedMotion() || currentView !== 'home') return;
+    var videoEl = document.getElementById('heroVideoEl');
+    if (!videoEl || !videoEl.paused) return;
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    var p = videoEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        var playTxt = document.getElementById('heroPlayTxt');
+        if (playTxt) playTxt.textContent = t('hud_play');
+      });
+    }
+  }
+
   function renderHeroShowreel() {
     var canvas = document.getElementById('heroMediaCanvas');
     var playBtn = document.getElementById('heroPlayBtn');
@@ -847,17 +864,31 @@
     }
 
     canvas.innerHTML =
-      '<video id="heroVideoEl" poster="' + posterSrc + '" preload="metadata" autoplay muted loop playsinline>' +
+      '<video id="heroVideoEl" poster="' + posterSrc + '" preload="auto" autoplay muted loop playsinline>' +
         '<source src="' + escapeHtml(HERO_MEDIA.webm) + '" type="video/webm">' +
         '<source src="' + escapeHtml(HERO_MEDIA.mp4) + '" type="video/mp4">' +
       '</video>';
 
     var videoEl = document.getElementById('heroVideoEl');
     if (videoEl) {
+      videoEl.muted = true;
+      videoEl.defaultMuted = true;
+      videoEl.playsInline = true;
+      videoEl.loop = true;
+
       var sources = videoEl.querySelectorAll('source');
       var lastSource = sources[sources.length - 1];
       videoEl.addEventListener('error', showPosterFallback, { once: true });
       if (lastSource) lastSource.addEventListener('error', showPosterFallback, { once: true });
+      videoEl.addEventListener('playing', function () {
+        var playTxt = document.getElementById('heroPlayTxt');
+        if (playTxt) playTxt.textContent = t('hud_pause');
+      });
+      videoEl.addEventListener('pause', function () {
+        var playTxt = document.getElementById('heroPlayTxt');
+        if (playTxt) playTxt.textContent = t('hud_play');
+      });
+
       var playPromise = videoEl.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(function () {
@@ -897,12 +928,11 @@
   function buildCoverMarkup(project, altTitle, isHeroStage, isEager) {
     var safeSrc = escapeHtml(project.cover);
     var safeAlt = escapeHtml(altTitle);
-    var cls = isHeroStage ? '' : ' class="ph-uploaded-media"';
     var loadingAttr = isEager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
     return '<div class="' + (isHeroStage ? 'stage-svg-wrap' : 'ph-art-layer') + '">' +
         buildProjectFallbackSvg(project.id, isHeroStage ? 2 : 1) +
       '</div>' +
-      '<img' + cls + ' src="' + safeSrc + '"' + imgDimAttrs(project.cover) + ' alt="' + safeAlt + '"' + loadingAttr + ' decoding="async" />';
+      '<img class="ph-uploaded-media" src="' + safeSrc + '"' + imgDimAttrs(project.cover) + ' alt="' + safeAlt + '"' + loadingAttr + ' decoding="async" />';
   }
 
   function renderProjectsGrid() {
@@ -1214,6 +1244,7 @@
       lastOverHero = null;
       syncNavbarState();
       refreshScrollReveals();
+      if (viewName === 'home') resumeHeroVideoIfNeeded();
     }
 
     var curtain = document.getElementById('view-transition-curtain');
@@ -1372,6 +1403,8 @@
         var playTxt = document.getElementById('heroPlayTxt');
         if (!v) return;
         if (v.paused) {
+          heroUserPaused = false;
+          v.muted = true;
           var pr = v.play();
           if (playTxt) playTxt.textContent = t('hud_pause');
           if (pr && typeof pr.catch === 'function') {
@@ -1381,6 +1414,7 @@
             });
           }
         } else {
+          heroUserPaused = true;
           v.pause();
           if (playTxt) playTxt.textContent = t('hud_play');
         }
@@ -1449,7 +1483,10 @@
   }, 1000);
 
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) tickPontianakClock();
+    if (!document.hidden) {
+      tickPontianakClock();
+      resumeHeroVideoIfNeeded();
+    }
   });
 
   runStudioPreloader();
