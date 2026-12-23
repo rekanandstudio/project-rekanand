@@ -1,0 +1,42 @@
+[build]
+  command = "bash scripts/build-netlify.sh"
+  publish = "dist"
+
+[build.processing]
+  skip_processing = true
+
+[[redirects]]
+  from = "/works/garuda-yamato"
+  to = "/works/2d-safety-induction/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/works/garuda-yamato/"
+  to = "/works/2d-safety-induction/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/works/yamaha-gear"
+  to = "/works/mak-abe-lowbat/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/works/yamaha-gear/"
+  to = "/works/mak-abe-lowbat/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/works/pertamina-csr"
+  to = "/works/ars-harmonia/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/works/pertamina-csr/"
+  to = "/works/ars-harmonia/"
+  status = 301
+  force = false
