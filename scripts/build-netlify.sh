@@ -75,6 +75,13 @@ for d in assets media; do
   cp -Rp "$d" "$DIST_DIR/$d"
 done
 
+# 4b. Generate static SEO HTML pages and canonical dist/sitemap.xml
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "[ERROR] python3 is required to generate static SEO pages." >&2
+  exit 1
+fi
+python3 scripts/generate_static.py
+
 # 5. Materialize dist/_headers (inject X-Robots-Tag: noindex, nofollow on /* only in PREVIEW_FAST)
 if [[ "$DEPLOY_MODE" == "PREVIEW_FAST" ]]; then
   awk '

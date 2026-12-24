@@ -133,7 +133,7 @@
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g36_' + s + '" cx="70%" cy="38%" r="68%"><stop offset="0%" stop-color="var(--art-teal)" stop-opacity="0.55"/><stop offset="52%" stop-color="var(--art-amber)" stop-opacity="0.26"/><stop offset="100%" stop-color="var(--stage-bg)"/></radialGradient></defs><rect width="1200" height="750" fill="var(--stage-bg)"/><rect width="1200" height="750" fill="url(#g36_' + s + ')"/></svg>';
       case 'four-points':
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gfp_' + s + '" cx="72%" cy="46%" r="65%"><stop offset="0%" stop-color="var(--art-gold)" stop-opacity="0.48"/><stop offset="55%" stop-color="var(--art-oxblood)" stop-opacity="0.78"/><stop offset="100%" stop-color="var(--stage-bg)"/></radialGradient></defs><rect width="1200" height="750" fill="var(--stage-bg)"/><rect width="1200" height="750" fill="url(#gfp_' + s + ')"/></svg>';
-      case 'garuda-yamato':
+      case '2d-safety-induction':
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="750" fill="var(--art-midnight)"/><circle cx="805" cy="355" r="76" fill="var(--art-steel)" fill-opacity="0.42"/></svg>';
       case 'langkah-kedua':
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="750" fill="var(--stage-bg)"/><polygon points="760,115 910,115 1170,750 500,750" fill="var(--art-amber)" fill-opacity="0.28"/></svg>';
@@ -141,7 +141,7 @@
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gibu_' + s + '" cx="72%" cy="35%" r="65%"><stop offset="0%" stop-color="var(--art-plum)" stop-opacity="0.62"/><stop offset="100%" stop-color="var(--stage-bg)"/></radialGradient></defs><rect width="1200" height="750" fill="var(--stage-bg)"/><rect width="1200" height="750" fill="url(#gibu_' + s + ')"/></svg>';
       case 'sabda-mofy':
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gmof_' + s + '" cx="70%" cy="45%" r="60%"><stop offset="0%" stop-color="var(--art-crimson)" stop-opacity="0.58"/><stop offset="100%" stop-color="var(--stage-bg)"/></radialGradient></defs><rect width="1200" height="750" fill="var(--stage-bg)"/><rect width="1200" height="750" fill="url(#gmof_' + s + ')"/></svg>';
-      case 'yamaha-gear':
+      case 'mak-abe-lowbat':
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="750" fill="var(--stage-bg)"/><polygon points="550,750 855,0 1010,0 705,750" fill="var(--art-crimson)" fill-opacity="0.38"/></svg>';
       default:
         return '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gprt_' + s + '" cx="72%" cy="42%" r="68%"><stop offset="0%" stop-color="var(--art-forest)" stop-opacity="0.68"/><stop offset="100%" stop-color="var(--stage-bg)"/></radialGradient></defs><rect width="1200" height="750" fill="var(--stage-bg)"/><rect width="1200" height="750" fill="url(#gprt_' + s + ')"/></svg>';
@@ -153,9 +153,16 @@
      ======================================================================== */
   var I18N = {
     id: {
-      doc_title: 'Rekan& — Agensi Kreatif Pontianak',
-      doc_title_about: 'Tentang Kami — Rekan& Studio',
-      doc_desc: 'Rekan& — Agensi kreatif dari Pontianak, Kalimantan Barat. Desain grafis, ilustrasi, video, animasi 2D & 3D, dan fotografi.',
+      doc_title: 'Rekan& Studio — Creative Agency Pontianak & Kalimantan Barat',
+      doc_title_about: 'Tentang Kami — Rekan& Studio | Creative Agency Pontianak',
+      doc_title_works: 'Portofolio Karya — Rekan& Studio | Creative Agency Pontianak',
+      doc_title_services: 'Layanan Kreatif — Rekan& Studio | Creative Agency Pontianak',
+      doc_title_contact: 'Kontak & Lokasi — Rekan& Studio | Creative Agency Pontianak',
+      doc_desc: 'Rekan& Studio adalah creative agency di Pontianak, Kalimantan Barat untuk desain grafis, ilustrasi, videografi, animasi 2D & 3D, serta fotografi.',
+      doc_desc_about: 'Kenali Rekan& Studio, creative agency di Pontianak, Kalimantan Barat sejak 2023 yang dipimpin Alfhian Nurhakim untuk kolaborasi visual lintas disiplin.',
+      doc_desc_works: 'Portofolio creative agency Pontianak Rekan& Studio bersama Bank Kalbar, Bank Papua, Pertamina Patra Niaga, Four Points Pontianak, dan produksi film.',
+      doc_desc_services: 'Lima layanan creative agency Rekan& Studio di Pontianak, Kalimantan Barat: Desain Grafis, Ilustrasi, Videografi, Animasi 2D & 3D, dan Fotografi.',
+      doc_desc_contact: 'Hubungi Rekan& Studio, creative agency di Pontianak Tenggara, Kalimantan Barat melalui WhatsApp, email, atau kunjungi studio untuk proyek kreatif Anda.',
       skip_link: 'Lewati ke konten utama',
       preloader_skip_title: 'Klik untuk lewati intro',
       preloader_badge: 'REKAN& STUDIO · EST. 2023',
@@ -228,9 +235,16 @@
       case_gallery_prefix: 'GALERI'
     },
     en: {
-      doc_title: 'Rekan& — Creative Agency in Pontianak',
-      doc_title_about: 'About Us — Rekan& Studio',
-      doc_desc: 'Rekan& — Creative agency from Pontianak, West Kalimantan. Graphic design, illustration, video, 2D & 3D animation, and photography.',
+      doc_title: 'Rekan& Studio — Creative Agency in Pontianak, West Kalimantan',
+      doc_title_about: 'About Us — Rekan& Studio | Creative Agency in Pontianak',
+      doc_title_works: 'Portfolio & Work — Rekan& Studio | Creative Agency in Pontianak',
+      doc_title_services: 'Creative Services — Rekan& Studio | Creative Agency in Pontianak',
+      doc_title_contact: 'Contact & Location — Rekan& Studio | Creative Agency in Pontianak',
+      doc_desc: 'Rekan& Studio is a creative agency in Pontianak, West Kalimantan offering graphic design, illustration, videography, 2D & 3D animation, and photography.',
+      doc_desc_about: 'Meet Rekan& Studio, a creative agency in Pontianak, West Kalimantan founded in 2023 and led by Alfhian Nurhakim for multidisciplinary visual collaboration.',
+      doc_desc_works: 'Portfolio of Pontianak creative agency Rekan& Studio with Bank Kalbar, Bank Papua, Pertamina Patra Niaga, Four Points Pontianak, and film productions.',
+      doc_desc_services: 'Five creative agency services by Rekan& Studio in Pontianak, West Kalimantan: Graphic Design, Illustration, Videography, 2D & 3D Animation, and Photography.',
+      doc_desc_contact: 'Contact Rekan& Studio, a creative agency in Southeast Pontianak, West Kalimantan via WhatsApp, email, or visit our studio to discuss your project.',
       skip_link: 'Skip to main content',
       preloader_skip_title: 'Click to skip intro',
       preloader_badge: 'REKAN& STUDIO · SINCE 2023',
@@ -385,7 +399,7 @@
       }
     },
     {
-      id: 'garuda-yamato',
+      id: '2d-safety-induction',
       span: '',
       cover: 'media/proj_garuda-yamato.v2.webp',
       gallery: [
@@ -497,7 +511,7 @@
       }
     },
     {
-      id: 'yamaha-gear',
+      id: 'mak-abe-lowbat',
       span: 'span-5',
       cover: 'media/proj_yamaha-gear.v2.webp',
       gallery: [
@@ -522,7 +536,7 @@
       ext: null
     },
     {
-      id: 'pertamina-csr',
+      id: 'ars-harmonia',
       span: 'span-7',
       cover: 'media/proj_pertamina-csr.v2.webp',
       gallery: [
@@ -585,8 +599,26 @@
      5. RUNTIME STATE (PURE IN-MEMORY, ZERO PERSISTENT STORAGE POISONING)
      ======================================================================== */
   var currentLang = 'id';
-  var currentView = 'home';
-  var currentProjectId = PROJECTS[0].id;
+  var SITE_ORIGIN = 'https://rekanand.id';
+  var isFileProtocol = window.location.protocol === 'file:';
+  var initialPageTitle = document.title;
+  var initialPageDescEl = document.querySelector('meta[name="description"]');
+  var initialPageDesc = initialPageDescEl ? (initialPageDescEl.getAttribute('content') || '') : '';
+  var initialPagePath = isFileProtocol ? '/' : ((window.location.pathname || '/').replace(/\/+$/, '') || '/');
+  var initialProjectSlug = '';
+  if (!isFileProtocol && initialPagePath.indexOf('/works/') === 0) {
+    try { initialProjectSlug = decodeURIComponent(initialPagePath.slice(7)); } catch (err) { initialProjectSlug = ''; }
+  }
+  var isInitialBootstrap = true;
+  var currentView = isFileProtocol ? 'home'
+    : initialPagePath === '/about' ? 'about'
+    : initialPagePath === '/works' ? 'works'
+    : initialPagePath === '/services' ? 'services'
+    : initialPagePath === '/contact' ? 'contact'
+    : (initialProjectSlug && PROJECTS.some(function (p) { return p.id === initialProjectSlug; })) ? 'project'
+    : 'home';
+  var currentSection = null;
+  var currentProjectId = (currentView === 'project' && initialProjectSlug) ? initialProjectSlug : PROJECTS[0].id;
   var sharedRevealObserver = null;
   var preloaderRafId = 0;
   var preloaderTimers = [];
@@ -597,6 +629,12 @@
   var lastOverHero = null;
   var navScrollRaf = 0;
   var heroUserPaused = false;
+  var heroShowreelInitialized = false;
+  var LEGACY_PROJECT_SLUG_ALIASES = {
+    'garuda-yamato': '2d-safety-induction',
+    'yamaha-gear': 'mak-abe-lowbat',
+    'pertamina-csr': 'ars-harmonia'
+  };
 
   function t(key) {
     var dict = I18N[currentLang] || I18N.id;
@@ -612,8 +650,19 @@
     }
   }
 
+  function toRootPath(src) {
+    var s = String(src || '').trim();
+    if (!s) return '';
+    if (s.indexOf('http://') === 0 || s.indexOf('https://') === 0 || s.indexOf('data:') === 0) {
+      return s;
+    }
+    var clean = s.replace(/^\/+/, '');
+    return isFileProtocol ? clean : '/' + clean;
+  }
+
   function imgDimAttrs(src) {
-    var d = MEDIA_DIMS[src];
+    var key = String(src || '').replace(/^\/+/, '');
+    var d = MEDIA_DIMS[key];
     if (!d) return '';
     return ' width="' + d[0] + '" height="' + d[1] + '"';
   }
@@ -808,7 +857,9 @@
       ? document.getElementById('projectHeroStage')
       : currentView === 'about'
         ? document.getElementById('aboutHeroStage')
-        : document.getElementById('mainHeroStage');
+        : currentView === 'home'
+          ? document.getElementById('mainHeroStage')
+          : null;
 
     var overHero = stage ? stage.getBoundingClientRect().bottom > 82 : false;
     if (overHero !== lastOverHero) {
@@ -846,11 +897,13 @@
   }
 
   function renderHeroShowreel() {
+    if (heroShowreelInitialized) return;
     var canvas = document.getElementById('heroMediaCanvas');
     var playBtn = document.getElementById('heroPlayBtn');
     if (!canvas) return;
+    heroShowreelInitialized = true;
 
-    var posterSrc = escapeHtml(HERO_MEDIA.poster);
+    var posterSrc = escapeHtml(toRootPath(HERO_MEDIA.poster));
     var posterDims = imgDimAttrs(HERO_MEDIA.poster);
 
     function showPosterFallback() {
@@ -865,8 +918,8 @@
 
     canvas.innerHTML =
       '<video id="heroVideoEl" poster="' + posterSrc + '" preload="auto" autoplay muted loop playsinline>' +
-        '<source src="' + escapeHtml(HERO_MEDIA.webm) + '" type="video/webm">' +
-        '<source src="' + escapeHtml(HERO_MEDIA.mp4) + '" type="video/mp4">' +
+        '<source src="' + escapeHtml(toRootPath(HERO_MEDIA.webm)) + '" type="video/webm">' +
+        '<source src="' + escapeHtml(toRootPath(HERO_MEDIA.mp4)) + '" type="video/mp4">' +
       '</video>';
 
     var videoEl = document.getElementById('heroVideoEl');
@@ -908,7 +961,7 @@
   function renderClientMarquee() {
     function buildTrack() {
       return CLIENT_LOGOS.map(function (c, i) {
-        var safeSrc = escapeHtml(c.src);
+        var safeSrc = escapeHtml(toRootPath(c.src));
         var safeName = escapeHtml(c.name);
         return '<div class="client-slot">' +
           '<span class="client-slot-num" aria-hidden="true">0' + (i + 1) + '</span>' +
@@ -925,57 +978,71 @@
     if (tB) tB.innerHTML = markup;
   }
 
-  function buildCoverMarkup(project, altTitle, isHeroStage, isEager) {
-    var safeSrc = escapeHtml(project.cover);
+  function buildCoverMarkup(project, altTitle, isHeroStage, isEager, svgSeed) {
+    var safeSrc = escapeHtml(toRootPath(project.cover));
     var safeAlt = escapeHtml(altTitle);
     var loadingAttr = isEager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+    var seed = svgSeed !== undefined ? svgSeed : (isHeroStage ? 2 : 1);
     return '<div class="' + (isHeroStage ? 'stage-svg-wrap' : 'ph-art-layer') + '">' +
-        buildProjectFallbackSvg(project.id, isHeroStage ? 2 : 1) +
+        buildProjectFallbackSvg(project.id, seed) +
       '</div>' +
       '<img class="ph-uploaded-media" src="' + safeSrc + '"' + imgDimAttrs(project.cover) + ' alt="' + safeAlt + '"' + loadingAttr + ' decoding="async" />';
   }
 
+  function collectContainers(id, selector) {
+    var list = [];
+    var byId = document.getElementById(id);
+    if (byId) list.push(byId);
+    document.querySelectorAll(selector).forEach(function (el) {
+      if (list.indexOf(el) === -1) list.push(el);
+    });
+    return list;
+  }
+
   function renderProjectsGrid() {
-    var grid = document.getElementById('projectsGrid');
-    if (!grid) return;
+    var grids = collectContainers('projectsGrid', '[data-static-grid="projects"]');
+    if (!grids.length) return;
     var openPrefix = t('project_card_aria_prefix');
-    grid.innerHTML = PROJECTS.map(function (p, idx) {
-      var loc = getProjectLocalized(p);
-      var delayClass = 'reveal-d-' + (idx % 3);
-      var safeHref = escapeHtml('#project/' + encodeURIComponent(p.id));
-      var safeAria = escapeHtml(openPrefix + ' ' + loc.title);
-      return '<article class="project-card ' + escapeHtml(p.span) + ' reveal-item ' + delayClass + '">' +
-        '<a class="project-card-link" href="' + safeHref + '" data-action="open-project" data-project-id="' + escapeHtml(p.id) + '" aria-label="' + safeAria + '">' +
-          '<div class="ph-img">' +
-            buildCoverMarkup(p, loc.title, false, false) +
-            '<div class="ph-card-vignette"></div>' +
-            '<div class="ph-cursor-glow" aria-hidden="true"></div>' +
-            '<div class="ph-badge-top">' +
-              '<span class="ph-chip">' + String(idx + 1).padStart(2, '0') + ' / 09</span>' +
-              '<span class="ph-chip">' + escapeHtml(loc.location) + '</span>' +
+    grids.forEach(function (grid, gridIdx) {
+      var seed = grid.hasAttribute('data-static-grid') ? (20 + gridIdx) : 1;
+      grid.innerHTML = PROJECTS.map(function (p, idx) {
+        var loc = getProjectLocalized(p);
+        var delayClass = 'reveal-d-' + (idx % 3);
+        var safeHref = escapeHtml('/works/' + encodeURIComponent(p.id) + '/');
+        var safeAria = escapeHtml(openPrefix + ' ' + loc.title);
+        return '<article class="project-card ' + escapeHtml(p.span) + ' reveal-item ' + delayClass + '">' +
+          '<a class="project-card-link" href="' + safeHref + '" data-action="open-project" data-project-id="' + escapeHtml(p.id) + '" aria-label="' + safeAria + '">' +
+            '<div class="ph-img">' +
+              buildCoverMarkup(p, loc.title, false, false, seed) +
+              '<div class="ph-card-vignette"></div>' +
+              '<div class="ph-cursor-glow" aria-hidden="true"></div>' +
+              '<div class="ph-badge-top">' +
+                '<span class="ph-chip">' + String(idx + 1).padStart(2, '0') + ' / 09</span>' +
+                '<span class="ph-chip">' + escapeHtml(loc.location) + '</span>' +
+              '</div>' +
             '</div>' +
-          '</div>' +
-          '<div class="project-meta-row">' +
-            '<div>' +
-              '<div class="mono">' + escapeHtml(loc.tags) + '</div>' +
-              '<h3 class="project-title">' + escapeHtml(loc.title) + '</h3>' +
-              '<div class="project-client">' + escapeHtml(loc.client) + '</div>' +
+            '<div class="project-meta-row">' +
+              '<div>' +
+                '<div class="mono">' + escapeHtml(loc.tags) + '</div>' +
+                '<h3 class="project-title">' + escapeHtml(loc.title) + '</h3>' +
+                '<div class="project-client">' + escapeHtml(loc.client) + '</div>' +
+              '</div>' +
+              '<span class="project-arrow" aria-hidden="true">' +
+                '<svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>' +
+              '</span>' +
             '</div>' +
-            '<span class="project-arrow" aria-hidden="true">' +
-              '<svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>' +
-            '</span>' +
-          '</div>' +
-        '</a>' +
-      '</article>';
-    }).join('');
+          '</a>' +
+        '</article>';
+      }).join('');
+    });
     refreshScrollReveals();
   }
 
   function renderArchiveServicesFaq() {
     var isEn = currentLang === 'en';
-    var archEl = document.getElementById('archiveLedger');
-    if (archEl) {
-      archEl.innerHTML = ARCHIVE.map(function (a, i) {
+    var archContainers = collectContainers('archiveLedger', '[data-static-grid="archive"]');
+    if (archContainers.length) {
+      var archMarkup = ARCHIVE.map(function (a, i) {
         var delayClass = 'reveal-d-' + Math.min(i, 4);
         return '<div class="archive-row reveal-item ' + delayClass + '">' +
           '<div class="mono">' + String(i + 1).padStart(2, '0') + '</div>' +
@@ -983,11 +1050,12 @@
           '<div class="archive-desc">' + escapeHtml(isEn ? a.desc_en : a.desc_id) + '</div>' +
         '</div>';
       }).join('');
+      archContainers.forEach(function (el) { el.innerHTML = archMarkup; });
     }
 
-    var srvEl = document.getElementById('servicesRows');
-    if (srvEl) {
-      srvEl.innerHTML = SERVICES.map(function (s, i) {
+    var srvContainers = collectContainers('servicesRows', '[data-static-grid="services"]');
+    if (srvContainers.length) {
+      var srvMarkup = SERVICES.map(function (s, i) {
         var delayClass = 'reveal-d-' + Math.min(i, 4);
         return '<div class="service-row reveal-item ' + delayClass + '">' +
           '<div class="mono pt-xs">' + escapeHtml(s.num) + '</div>' +
@@ -998,14 +1066,21 @@
           '<span class="service-icon">' + s.icon + '</span>' +
         '</div>';
       }).join('');
+      srvContainers.forEach(function (el) { el.innerHTML = srvMarkup; });
     }
 
-    var faqEl = document.getElementById('faqList');
-    if (faqEl) {
+    var faqContainers = collectContainers('faqList', '[data-static-grid="faq"]');
+    var staticFaqIdx = 0;
+    faqContainers.forEach(function (faqEl) {
+      var isStatic = faqEl.hasAttribute('data-static-grid');
+      var prefix = isStatic
+        ? (staticFaqIdx === 0 ? 'srv-faq' : 'srv-faq-' + staticFaqIdx)
+        : 'faq';
+      if (isStatic) staticFaqIdx++;
       faqEl.innerHTML = FAQS.map(function (f, i) {
         var isOpen = i === 0;
-        var panelId = 'faq-panel-' + i;
-        var btnId = 'faq-btn-' + i;
+        var panelId = prefix + '-panel-' + i;
+        var btnId = prefix + '-btn-' + i;
         return '<div class="faq-item' + (isOpen ? ' open' : '') + '">' +
           '<button type="button" id="' + btnId + '" class="faq-btn" data-action="toggle-faq" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="' + panelId + '">' +
             '<span>' + escapeHtml(isEn ? f.q_en : f.q_id) + '</span>' +
@@ -1016,7 +1091,7 @@
           '</div>' +
         '</div>';
       }).join('');
-    }
+    });
     refreshScrollReveals();
   }
 
@@ -1030,7 +1105,7 @@
     var loc = getProjectLocalized(p);
     var nextLoc = getProjectLocalized(nextP);
 
-    document.title = loc.title + ' — Rekan& Studio';
+    syncPageMetadata('project', null);
 
     var heroCanvas = document.getElementById('projectHeroCanvas');
     if (heroCanvas) heroCanvas.innerHTML = buildCoverMarkup(p, loc.title, true, true);
@@ -1067,7 +1142,7 @@
     var galleryLabel = t('case_gallery_prefix');
     var galleryHtml = p.gallery.map(function (gSrc, gIdx) {
       var num = gIdx + 1;
-      var safeSrc = escapeHtml(gSrc);
+      var safeSrc = escapeHtml(toRootPath(gSrc));
       var safeAlt = escapeHtml(loc.title + ' — ' + galleryLabel + ' 0' + num);
       return '<div class="ph-img reveal-item reveal-d-' + gIdx + '">' +
         '<div class="ph-art-layer">' + buildProjectFallbackSvg(p.id, 10 + num) + '</div>' +
@@ -1081,7 +1156,7 @@
       ? '<div class="mt-26"><a href="' + escapeHtml(loc.ext.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-accent"><span>' + escapeHtml(loc.ext.label) + '</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a></div>'
       : '';
 
-    var nextHref = escapeHtml('#project/' + encodeURIComponent(nextP.id));
+    var nextHref = escapeHtml('/works/' + encodeURIComponent(nextP.id) + '/');
     var bodyEl = document.getElementById('projectBodyContent');
     if (bodyEl) {
       bodyEl.innerHTML =
@@ -1121,11 +1196,7 @@
   function applyTranslations() {
     var dict = I18N[currentLang] || I18N.id;
     document.documentElement.lang = currentLang;
-    if (currentView === 'home') document.title = dict.doc_title;
-    else if (currentView === 'about') document.title = dict.doc_title_about;
-
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', dict.doc_desc);
+    syncPageMetadata(currentView, currentSection);
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
@@ -1168,21 +1239,104 @@
     }
   }
 
-  function syncUrlHash(viewName, scrollTargetId, projectId) {
-    var targetHash = '#home';
-    if (viewName === 'project' && projectId) {
-      targetHash = '#project/' + encodeURIComponent(projectId);
+  function truncateMetaDesc(text, maxLen) {
+    var limit = maxLen || 158;
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= limit) return clean;
+    return clean.slice(0, limit - 1).replace(/\s+$/, '') + '…';
+  }
+
+  function setMetaTag(selector, attr, value) {
+    var el = document.querySelector(selector);
+    if (el && value) el.setAttribute(attr, value);
+  }
+
+  function normalizePathname(pathStr) {
+    return String(pathStr || '/').replace(/\/+$/, '') || '/';
+  }
+
+  function syncPageMetadata(viewName, scrollTargetId) {
+    var title = t('doc_title');
+    var desc = t('doc_desc');
+    var targetPath = resolveTargetPath(viewName, scrollTargetId, currentProjectId);
+    var normalizedTargetPath = normalizePathname(targetPath);
+    var preserveInitialStatic = (
+      isInitialBootstrap &&
+      currentLang === 'id' &&
+      normalizedTargetPath === normalizePathname(initialPagePath)
+    );
+    var canonicalUrl = SITE_ORIGIN + targetPath;
+    var ogImage = SITE_ORIGIN + '/media/hero_poster.v2.webp';
+
+    if (viewName === 'project') {
+      var proj = PROJECTS.find(function (p) { return p.id === currentProjectId; });
+      if (proj) {
+        var loc = getProjectLocalized(proj);
+        title = loc.title + ' — Rekan& Studio';
+        desc = truncateMetaDesc(loc.about, 158);
+        ogImage = SITE_ORIGIN + '/' + String(proj.cover || '').replace(/^\/+/, '');
+      }
     } else if (viewName === 'about') {
-      targetHash = '#tentang';
-    } else if (scrollTargetId) {
-      targetHash = '#' + scrollTargetId;
+      title = t('doc_title_about');
+      desc = t('doc_desc_about');
+      ogImage = SITE_ORIGIN + '/media/director_portrait.v2.webp';
+    } else if (viewName === 'works') {
+      title = t('doc_title_works');
+      desc = t('doc_desc_works');
+      ogImage = SITE_ORIGIN + '/media/proj_simpeda-xxxv.v2.webp';
+    } else if (viewName === 'services') {
+      title = t('doc_title_services');
+      desc = t('doc_desc_services');
+    } else if (viewName === 'contact') {
+      title = t('doc_title_contact');
+      desc = t('doc_desc_contact');
     }
-    if (window.location.hash !== targetHash) {
-      lastHandledHash = targetHash.replace(/^#/, '');
+
+    if (preserveInitialStatic) {
+      if (initialPageTitle) title = initialPageTitle;
+      if (initialPageDesc) desc = initialPageDesc;
+    }
+
+    document.title = title;
+    setMetaTag('meta[name="description"]', 'content', desc);
+    setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
+    setMetaTag('meta[property="og:title"]', 'content', title);
+    setMetaTag('meta[property="og:description"]', 'content', desc);
+    setMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+    setMetaTag('meta[property="og:image"]', 'content', ogImage);
+    setMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
+    setMetaTag('meta[name="twitter:title"]', 'content', title);
+    setMetaTag('meta[name="twitter:description"]', 'content', desc);
+    setMetaTag('meta[name="twitter:image"]', 'content', ogImage);
+  }
+
+  function syncDocumentTitle(viewName, scrollTargetId) {
+    syncPageMetadata(viewName, scrollTargetId);
+  }
+
+  function resolveTargetPath(viewName, scrollTargetId, projectId) {
+    if (viewName === 'project' && projectId) {
+      return '/works/' + encodeURIComponent(projectId) + '/';
+    }
+    if (viewName === 'about') return '/about/';
+    if (viewName === 'works') return '/works/';
+    if (viewName === 'services') return '/services/';
+    if (viewName === 'contact') return '/contact/';
+    return '/';
+  }
+
+  function syncUrlPath(viewName, scrollTargetId, projectId, useReplace) {
+    if (isFileProtocol) return;
+    var targetPath = resolveTargetPath(viewName, scrollTargetId, projectId);
+    if (window.location.pathname !== targetPath || window.location.hash) {
       try {
-        window.history.pushState(null, '', targetHash);
+        if (useReplace && window.history.replaceState) {
+          window.history.replaceState(null, '', targetPath);
+        } else if (window.history.pushState) {
+          window.history.pushState(null, '', targetPath);
+        }
       } catch (err) {
-        window.location.hash = targetHash;
+        reportNonFatal('HistoryApi', err);
       }
     }
   }
@@ -1191,16 +1345,37 @@
     var opts = options || {};
     closeMobileDrawer(false);
 
+    /* If target standalone static view is not in current DOM, navigate to real static URL (or home section on file://) */
+    if (!document.getElementById('view-' + viewName)) {
+      if (isFileProtocol) {
+        var fallbackSec = viewName === 'works' ? 'karya'
+          : viewName === 'services' ? 'layanan'
+          : viewName === 'contact' ? 'kontak'
+          : scrollTargetId;
+        switchView('home', fallbackSec, beforeSwapFn, opts);
+        return;
+      }
+      var navUrl = resolveTargetPath(viewName, scrollTargetId, opts.projectId || currentProjectId);
+      if (opts.replaceHistory && window.location.replace) {
+        window.location.replace(navUrl);
+      } else {
+        window.location.assign(navUrl);
+      }
+      return;
+    }
+
     if (!opts.skipHash) {
-      syncUrlHash(viewName, scrollTargetId, opts.projectId || currentProjectId);
+      syncUrlPath(viewName, scrollTargetId, opts.projectId || currentProjectId, !!opts.replaceHistory);
     }
 
     if (currentView === viewName && !beforeSwapFn) {
+      currentSection = viewName === 'home' ? (scrollTargetId || null) : null;
+      syncDocumentTitle(viewName, currentSection);
       if (scrollTargetId) {
         var sec = document.getElementById(scrollTargetId);
         if (sec) sec.scrollIntoView({ behavior: opts.instant ? 'auto' : 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+      } else if (!opts.instant) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       scheduleNavbarSync();
       return;
@@ -1214,8 +1389,9 @@
     function performSwap() {
       if (typeof beforeSwapFn === 'function') beforeSwapFn();
       currentView = viewName;
+      currentSection = viewName === 'home' ? (scrollTargetId || null) : null;
 
-      ['home', 'project', 'about'].forEach(function (name) {
+      ['home', 'project', 'about', 'works', 'services', 'contact'].forEach(function (name) {
         var v = document.getElementById('view-' + name);
         if (!v) return;
         var active = name === viewName;
@@ -1232,19 +1408,21 @@
         });
       }
 
-      if (viewName === 'home') document.title = t('doc_title');
-      else if (viewName === 'about') document.title = t('doc_title_about');
+      syncDocumentTitle(viewName, currentSection);
 
       if (scrollTargetId) {
         var secEl = document.getElementById(scrollTargetId);
         if (secEl) secEl.scrollIntoView({ behavior: 'auto' });
-      } else {
+      } else if (!opts.instant) {
         window.scrollTo(0, 0);
       }
       lastOverHero = null;
       syncNavbarState();
       refreshScrollReveals();
-      if (viewName === 'home') resumeHeroVideoIfNeeded();
+      if (viewName === 'home') {
+        if (!heroShowreelInitialized) renderHeroShowreel();
+        else resumeHeroVideoIfNeeded();
+      }
     }
 
     var curtain = document.getElementById('view-transition-curtain');
@@ -1269,34 +1447,107 @@
     }, 220);
   }
 
-  var lastHandledHash = null;
+  function routeFromLocation(isInitial) {
+    /* 1. Backward compatibility for legacy hash URLs without creating extra history entries */
+    var rawHash = (window.location.hash || '').replace(/^#/, '');
+    var cleanHash = rawHash.replace(/\/+$/, '');
+    if (cleanHash) {
+      var hashSlug = '';
+      if (cleanHash.indexOf('project/') === 0) {
+        try { hashSlug = decodeURIComponent(cleanHash.slice(8)).replace(/\/+$/, ''); } catch (err) { reportNonFatal('HashDecode', err); }
+        if (Object.prototype.hasOwnProperty.call(LEGACY_PROJECT_SLUG_ALIASES, hashSlug)) {
+          hashSlug = LEGACY_PROJECT_SLUG_ALIASES[hashSlug];
+        }
+        if (PROJECTS.some(function (p) { return p.id === hashSlug; })) {
+          switchView('project', null, function () { renderProjectDetail(hashSlug); }, {
+            skipHash: false,
+            replaceHistory: true,
+            instant: !!isInitial,
+            projectId: hashSlug
+          });
+          return;
+        }
+        switchView('home', null, null, { skipHash: false, replaceHistory: true, instant: true });
+        return;
+      }
+      var decodedBareHash = '';
+      try { decodedBareHash = decodeURIComponent(cleanHash); } catch (err) { reportNonFatal('HashDecode', err); }
+      if (Object.prototype.hasOwnProperty.call(LEGACY_PROJECT_SLUG_ALIASES, decodedBareHash)) {
+        var mappedBareSlug = LEGACY_PROJECT_SLUG_ALIASES[decodedBareHash];
+        switchView('project', null, function () { renderProjectDetail(mappedBareSlug); }, {
+          skipHash: false,
+          replaceHistory: true,
+          instant: !!isInitial,
+          projectId: mappedBareSlug
+        });
+        return;
+      }
+      if (cleanHash === 'tentang') {
+        switchView('about', null, null, { skipHash: false, replaceHistory: true, instant: !!isInitial });
+        return;
+      }
+      if (cleanHash === 'karya') {
+        switchView('works', null, null, { skipHash: false, replaceHistory: true, instant: !!isInitial });
+        return;
+      }
+      if (cleanHash === 'layanan') {
+        switchView('services', null, null, { skipHash: false, replaceHistory: true, instant: !!isInitial });
+        return;
+      }
+      if (cleanHash === 'kontak') {
+        switchView('contact', null, null, { skipHash: false, replaceHistory: true, instant: !!isInitial });
+        return;
+      }
+      if (cleanHash === 'home') {
+        switchView('home', null, null, { skipHash: false, replaceHistory: true, instant: !!isInitial });
+        return;
+      }
+    }
 
-  function routeFromHash(isInitial) {
-    var raw = (window.location.hash || '').replace(/^#/, '');
-    if (!isInitial && raw === lastHandledHash) return;
-    lastHandledHash = raw;
-    if (raw.indexOf('project/') === 0) {
+    /* 2. Clean static path routing (each of the 14 routes renders its own view) */
+    var pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (pathname.indexOf('/works/') === 0) {
       var slug = '';
-      try { slug = decodeURIComponent(raw.slice(8)); } catch (err) { reportNonFatal('HashDecode', err); }
-      var found = PROJECTS.some(function (p) { return p.id === slug; });
-      if (found) {
-        switchView('project', null, function () { renderProjectDetail(slug); }, {
+      try { slug = decodeURIComponent(pathname.slice(7)); } catch (err) { reportNonFatal('PathDecode', err); }
+      if (Object.prototype.hasOwnProperty.call(LEGACY_PROJECT_SLUG_ALIASES, slug)) {
+        var mappedPathSlug = LEGACY_PROJECT_SLUG_ALIASES[slug];
+        switchView('project', null, function () { renderProjectDetail(mappedPathSlug); }, {
+          skipHash: false,
+          replaceHistory: true,
+          instant: !!isInitial,
+          projectId: mappedPathSlug
+        });
+        return;
+      }
+      if (PROJECTS.some(function (p) { return p.id === slug; })) {
+        currentProjectId = slug;
+        var hasPreRendered = isInitial &&
+          document.getElementById('view-project') &&
+          document.getElementById('view-project').classList.contains('active') &&
+          document.getElementById('projectBodyContent') &&
+          document.getElementById('projectBodyContent').children.length > 0;
+        switchView('project', null, hasPreRendered ? null : function () { renderProjectDetail(slug); }, {
           skipHash: true,
           instant: !!isInitial,
           projectId: slug
         });
         return;
       }
-      /* Invalid project slug -> safe fallback to home */
-      switchView('home', null, null, { skipHash: false, instant: true });
-      return;
     }
-    if (raw === 'tentang') {
+    if (pathname === '/about') {
       switchView('about', null, null, { skipHash: true, instant: !!isInitial });
       return;
     }
-    if (raw === 'karya' || raw === 'layanan' || raw === 'kontak') {
-      switchView('home', raw, null, { skipHash: true, instant: !!isInitial });
+    if (pathname === '/works') {
+      switchView('works', null, null, { skipHash: true, instant: !!isInitial });
+      return;
+    }
+    if (pathname === '/services') {
+      switchView('services', null, null, { skipHash: true, instant: !!isInitial });
+      return;
+    }
+    if (pathname === '/contact') {
+      switchView('contact', null, null, { skipHash: true, instant: !!isInitial });
       return;
     }
     switchView('home', null, null, { skipHash: true, instant: !!isInitial });
@@ -1308,8 +1559,8 @@
   function initInteractions() {
     window.addEventListener('scroll', scheduleNavbarSync, { passive: true });
     window.addEventListener('resize', scheduleNavbarSync, { passive: true });
-    window.addEventListener('hashchange', function () { routeFromHash(false); });
-    window.addEventListener('popstate', function () { routeFromHash(false); });
+    window.addEventListener('hashchange', function () { routeFromLocation(false); });
+    window.addEventListener('popstate', function () { routeFromLocation(false); });
 
     /* Project card subtle halftone pointer glow (desktop mouse only) */
     var activeFrame = null;
@@ -1369,10 +1620,17 @@
         switchView('home');
       } else if (action === 'back-all-work') {
         e.preventDefault();
-        switchView('home', 'karya');
+        if (isFileProtocol && !document.getElementById('view-works')) switchView('home', 'karya');
+        else switchView('works');
       } else if (action === 'nav-scroll') {
         e.preventDefault();
-        switchView('home', actEl.getAttribute('data-target'));
+        var targetSec = actEl.getAttribute('data-target');
+        if (isFileProtocol && !document.getElementById('view-works') && (targetSec === 'karya' || targetSec === 'layanan' || targetSec === 'kontak')) {
+          switchView('home', targetSec);
+        } else if (targetSec === 'karya') switchView('works');
+        else if (targetSec === 'layanan') switchView('services');
+        else if (targetSec === 'kontak') switchView('contact');
+        else switchView('home', targetSec);
       } else if (action === 'open-about') {
         e.preventDefault();
         switchView('about');
@@ -1470,12 +1728,13 @@
      11. BOOTSTRAP
      ======================================================================== */
   applyTranslations();
-  renderHeroShowreel();
   renderClientMarquee();
   renderProjectsGrid();
   renderArchiveServicesFaq();
   initInteractions();
-  routeFromHash(true);
+  routeFromLocation(true);
+  if (currentView === 'home') renderHeroShowreel();
+  isInitialBootstrap = false;
   tickPontianakClock();
 
   setInterval(function () {
