@@ -181,6 +181,67 @@ check_ct "/favicon.svg" "image/svg+xml"
 check_ct "/robots.txt"  "text/plain"
 check_ct "/sitemap.xml" "xml"
 
+# 8. All 14 canonical static routes: HTTP 200 + self-referencing canonical tag
+CANONICAL_ROUTES=(
+  "/"
+  "/about/"
+  "/services/"
+  "/works/"
+  "/contact/"
+  "/works/simpeda-xxxv/"
+  "/works/simpeda-xxxvi/"
+  "/works/four-points/"
+  "/works/2d-safety-induction/"
+  "/works/langkah-kedua/"
+  "/works/andai-ibu/"
+  "/works/sabda-mofy/"
+  "/works/mak-abe-lowbat/"
+  "/works/ars-harmonia/"
+)
+SITE_ORIGIN="https://rekanand.id"
+TMP_ROUTE_BODY="$(mktemp)"
+trap 'rm -f "$TMP_404_BODY" "$TMP_ROUTE_BODY"' EXIT
+
+for route in "${CANONICAL_ROUTES[@]}"; do
+  r_code="$(curl -sS -o "$TMP_ROUTE_BODY" -w "%{http_code}" --max-time 20 "${BASE_URL}${route}")"
+  expected_canon="<link rel=\"canonical\" href=\"${SITE_ORIGIN}${route}\">"
+  if [[ "$r_code" == "200" ]] && grep -Fq "$expected_canon" "$TMP_ROUTE_BODY"; then
+    pass "Canonical route ${route} -> HTTP 200 & canonical OK"
+  else
+    fail "Canonical route ${route} -> expected HTTP 200 + ${expected_canon}, got HTTP ${r_code}"
+  fi
+done
+
+# 9. All 6 legacy slug redirects: HTTP 301 + Location pointing to new slug (no -L)
+LEGACY_REDIRECTS=(
+  "/works/garuda-yamato|/works/2d-safety-induction/"
+  "/works/garuda-yamato/|/works/2d-safety-induction/"
+  "/works/yamaha-gear|/works/mak-abe-lowbat/"
+  "/works/yamaha-gear/|/works/mak-abe-lowbat/"
+  "/works/pertamina-csr|/works/ars-harmonia/"
+  "/works/pertamina-csr/|/works/ars-harmonia/"
+)
+for pair in "${LEGACY_REDIRECTS[@]}"; do
+  src="${pair%%|*}"
+  dst="${pair##*|}"
+  red_hdrs="$(fetch_headers "${BASE_URL}${src}")"
+  red_code="$(http_status_from_headers "$red_hdrs")"
+  red_loc="$(header_values "$red_hdrs" "location" | head -n 1)"
+  if [[ "$red_code" == "301" ]] && [[ "$red_loc" == "$dst" || "$red_loc" == "${SITE_ORIGIN}${dst}" ]]; then
+    pass "Redirect ${src} -> HTTP 301 (Location: ${red_loc})"
+  else
+    fail "Redirect ${src} -> expected HTTP 301 to ${dst}, got HTTP ${red_code} (Location: ${red_loc:-NONE})"
+  fi
+done
+
+# 10. Additional invalid route check: HTTP 404
+INVALID_CODE="$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "${BASE_URL}/halaman-tidak-ditemukan-404-smoke")"
+if [[ "$INVALID_CODE" == "404" ]]; then
+  pass "GET /halaman-tidak-ditemukan-404-smoke -> HTTP 404"
+else
+  fail "GET /halaman-tidak-ditemukan-404-smoke -> expected HTTP 404, got HTTP ${INVALID_CODE}"
+fi
+
 echo "================================================================="
 echo "Smoke Test Result: PASS=$PASS_COUNT | FAIL=$FAIL_COUNT"
 echo "================================================================="
