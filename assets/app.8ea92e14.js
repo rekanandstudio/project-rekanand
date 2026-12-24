@@ -600,16 +600,18 @@
      ======================================================================== */
   var currentLang = 'id';
   var SITE_ORIGIN = 'https://rekanand.id';
+  var isFileProtocol = window.location.protocol === 'file:';
   var initialPageTitle = document.title;
   var initialPageDescEl = document.querySelector('meta[name="description"]');
   var initialPageDesc = initialPageDescEl ? (initialPageDescEl.getAttribute('content') || '') : '';
-  var initialPagePath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  var initialPagePath = isFileProtocol ? '/' : ((window.location.pathname || '/').replace(/\/+$/, '') || '/');
   var initialProjectSlug = '';
-  if (initialPagePath.indexOf('/works/') === 0) {
+  if (!isFileProtocol && initialPagePath.indexOf('/works/') === 0) {
     try { initialProjectSlug = decodeURIComponent(initialPagePath.slice(7)); } catch (err) { initialProjectSlug = ''; }
   }
   var isInitialBootstrap = true;
-  var currentView = initialPagePath === '/about' ? 'about'
+  var currentView = isFileProtocol ? 'home'
+    : initialPagePath === '/about' ? 'about'
     : initialPagePath === '/works' ? 'works'
     : initialPagePath === '/services' ? 'services'
     : initialPagePath === '/contact' ? 'contact'
@@ -651,10 +653,11 @@
   function toRootPath(src) {
     var s = String(src || '').trim();
     if (!s) return '';
-    if (s.charAt(0) === '/' || s.indexOf('http://') === 0 || s.indexOf('https://') === 0 || s.indexOf('data:') === 0) {
+    if (s.indexOf('http://') === 0 || s.indexOf('https://') === 0 || s.indexOf('data:') === 0) {
       return s;
     }
-    return '/' + s;
+    var clean = s.replace(/^\/+/, '');
+    return isFileProtocol ? clean : '/' + clean;
   }
 
   function imgDimAttrs(src) {
@@ -1271,7 +1274,7 @@
         var loc = getProjectLocalized(proj);
         title = loc.title + ' — Rekan& Studio';
         desc = truncateMetaDesc(loc.about, 158);
-        ogImage = SITE_ORIGIN + toRootPath(proj.cover);
+        ogImage = SITE_ORIGIN + '/' + String(proj.cover || '').replace(/^\/+/, '');
       }
     } else if (viewName === 'about') {
       title = t('doc_title_about');
@@ -1323,6 +1326,7 @@
   }
 
   function syncUrlPath(viewName, scrollTargetId, projectId, useReplace) {
+    if (isFileProtocol) return;
     var targetPath = resolveTargetPath(viewName, scrollTargetId, projectId);
     if (window.location.pathname !== targetPath || window.location.hash) {
       try {
@@ -1341,8 +1345,16 @@
     var opts = options || {};
     closeMobileDrawer(false);
 
-    /* If target standalone static view is not in current DOM, navigate to real static URL */
+    /* If target standalone static view is not in current DOM, navigate to real static URL (or home section on file://) */
     if (!document.getElementById('view-' + viewName)) {
+      if (isFileProtocol) {
+        var fallbackSec = viewName === 'works' ? 'karya'
+          : viewName === 'services' ? 'layanan'
+          : viewName === 'contact' ? 'kontak'
+          : scrollTargetId;
+        switchView('home', fallbackSec, beforeSwapFn, opts);
+        return;
+      }
       var navUrl = resolveTargetPath(viewName, scrollTargetId, opts.projectId || currentProjectId);
       if (opts.replaceHistory && window.location.replace) {
         window.location.replace(navUrl);
@@ -1608,11 +1620,14 @@
         switchView('home');
       } else if (action === 'back-all-work') {
         e.preventDefault();
-        switchView('works');
+        if (isFileProtocol && !document.getElementById('view-works')) switchView('home', 'karya');
+        else switchView('works');
       } else if (action === 'nav-scroll') {
         e.preventDefault();
         var targetSec = actEl.getAttribute('data-target');
-        if (targetSec === 'karya') switchView('works');
+        if (isFileProtocol && !document.getElementById('view-works') && (targetSec === 'karya' || targetSec === 'layanan' || targetSec === 'kontak')) {
+          switchView('home', targetSec);
+        } else if (targetSec === 'karya') switchView('works');
         else if (targetSec === 'layanan') switchView('services');
         else if (targetSec === 'kontak') switchView('contact');
         else switchView('home', targetSec);

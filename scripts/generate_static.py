@@ -142,6 +142,8 @@ def img_dims_attrs(media_dims: dict, src: str) -> str:
 def normalize_root_relative(html_str: str) -> str:
     html_str = re.sub(r'(href|src|poster)="assets/', r'\1="/assets/', html_str)
     html_str = re.sub(r'(href|src|poster)="media/', r'\1="/media/', html_str)
+    html_str = html_str.replace('href="favicon.svg"', 'href="/favicon.svg"')
+    html_str = html_str.replace('href="apple-touch-icon.png"', 'href="/apple-touch-icon.png"')
     html_str = html_str.replace('href="#home"', 'href="/"')
     html_str = html_str.replace('href="#karya"', 'href="/works/"')
     html_str = html_str.replace('href="#layanan"', 'href="/services/"')
